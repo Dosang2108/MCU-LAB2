@@ -151,7 +151,7 @@ void display7SEG(int num)
 }
 const int MAX_LED = 4;
 int index_led = 0;
-int led_buffer[4] = {0 , 1, 2, 3};
+int led_buffer[4] = {0};
 void update7SEG (int index){
 	switch (index){
 	case 0:
@@ -186,27 +186,53 @@ void update7SEG (int index){
 }
 int hour = 15, minute = 8, second = 50;
 void updateClockBuffer (){
-	led_buffer[0] = hour / 10;
-	led_buffer[1] = hour % 10;
-	led_buffer[2] = minute / 10;
-	led_buffer[3] = minute % 10;
+	if (hour < 10) {
+		led_buffer[0] = 0;
+		led_buffer[1] = hour;
+	}
+	if (hour >= 10) {
+		led_buffer[0] = hour / 10;
+		led_buffer[1] = hour % 10;
+	}
+	if (minute < 10) {
+		led_buffer[2] = 0;
+		led_buffer[3] = minute;     // Số ở hàng đơn vị
+	}
+	if(minute >= 10){
+		led_buffer[2] = minute / 10; // Hàng chục
+		led_buffer[3] = minute % 10; // Hàng đơn vị
+	}
 }
 int timer0_counter = 0;
 int timer0_flag = 0;
+
 int TIMER_CYCLE = 10;
-void setTimer0 (int duration){
-	timer0_counter = duration/TIMER_CYCLE;
-	timer0_flag = 0;
+void setTimer0(int duration) {
+    timer0_counter = duration / TIMER_CYCLE;
+    timer0_flag = 0;
 }
-void timer_run(){
+void timer0_run(){
 	if(timer0_counter > 0){
 		timer0_counter--;
-	}
-	if(timer0_counter == 0){
-		timer0_flag = 1;
+		if(timer0_counter == 0){
+				timer0_flag = 1;
+			}
 	}
 }
-
+int timer1_counter = 0;
+int timer1_flag = 0;
+void setTimer1(int duration) {
+    timer1_counter = duration / TIMER_CYCLE;
+    timer1_flag = 0;
+}
+void timer1_run(){
+	if(timer1_counter > 0){
+		timer1_counter--;
+		if(timer1_counter == 0){
+			timer1_flag = 1;
+		}
+	}
+}
 /* USER CODE END 0 */
 
 /**
@@ -244,15 +270,37 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  setTimer0(1000);
+  setTimer0(1250);
+  setTimer1(250);
   while (1)
   {
+	  if(timer0_flag == 1){
+		  second++;
+		  if (second >= 60){
+			  second = 0;
+			  minute++;
+		  }
+		  if(minute >= 60){
+		  	  minute = 0;
+		  	  hour++;
+		  }
+		  if(hour >=24){
+			  hour = 0;
+		  }
+
+		  HAL_GPIO_TogglePin(LED_RED_GPIO_Port, LED_RED_Pin);
+	  	  HAL_GPIO_TogglePin(GPIOA, DOT_Pin);
+		  setTimer0(1000);
+	  }
+	  updateClockBuffer();
+
+	  if (timer1_flag == 1){
+		  update7SEG(index_led);
+		  index_led = (index_led + 1) % MAX_LED;
+		  setTimer1(250);
+	  }
     /* USER CODE END WHILE */
-	if(timer0_flag == 1){
-	   HAL_GPIO_TogglePin(LED_RED_GPIO_Port, LED_RED_Pin);
-	   setTimer0(2000);
-	}
-    /* USER CODE BEGIN 3 */
+	/* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
 }
@@ -379,25 +427,10 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
-/* USER CODE BEGIN 4 */
-int counter = 100;
-int counter7seg = 25;
-
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
-	timer_run();
-	counter--;
-
-    if (counter <= 0) {
-    	counter = 100;  // Sửa thành 100 để nhất quán
-        HAL_GPIO_TogglePin(GPIOA, DOT_Pin);
-        HAL_GPIO_TogglePin(GPIOA, LED_RED_Pin);
-    }
-    counter7seg--;
-    if (counter7seg <= 0) {
-    	counter7seg = 25;
-        update7SEG(index_led);
-        index_led = (index_led + 1) % MAX_LED;
-    }
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+	timer0_run();
+	timer1_run();
 }
 /* USER CODE END 4 */
 /* USER CODE END 4 */
