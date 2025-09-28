@@ -211,21 +211,20 @@ void setTimer0(int duration) {
     timer0_counter = duration / TIMER_CYCLE;
     timer0_flag = 0;
 }
-void timer0_run(){
-	if(timer0_counter > 0){
-		timer0_counter--;
-		if(timer0_counter == 0){
-				timer0_flag = 1;
-			}
-	}
-}
+
 int timer1_counter = 0;
 int timer1_flag = 0;
 void setTimer1(int duration) {
     timer1_counter = duration / TIMER_CYCLE;
     timer1_flag = 0;
 }
-void timer1_run(){
+void timer_run(){
+	if(timer0_counter > 0){
+		timer0_counter--;
+		if(timer0_counter == 0){
+				timer0_flag = 1;
+			}
+	}
 	if(timer1_counter > 0){
 		timer1_counter--;
 		if(timer1_counter == 0){
@@ -429,8 +428,7 @@ static void MX_GPIO_Init(void)
 /* USER CODE BEGIN 4 */
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
-	timer0_run();
-	timer1_run();
+	timer_run();
 }
 /* USER CODE END 4 */
 /* USER CODE END 4 */
