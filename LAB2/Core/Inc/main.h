@@ -64,20 +64,24 @@ void Error_Handler(void);
 #define EN0_GPIO_Port GPIOA
 #define EN1_Pin GPIO_PIN_7
 #define EN1_GPIO_Port GPIOA
-#define LED_1_Pin GPIO_PIN_0
-#define LED_1_GPIO_Port GPIOB
-#define LED_2_Pin GPIO_PIN_1
-#define LED_2_GPIO_Port GPIOB
-#define LED_3_Pin GPIO_PIN_2
-#define LED_3_GPIO_Port GPIOB
-#define LED_4_Pin GPIO_PIN_3
-#define LED_4_GPIO_Port GPIOB
-#define LED_5_Pin GPIO_PIN_4
-#define LED_5_GPIO_Port GPIOB
-#define LED_6_Pin GPIO_PIN_5
-#define LED_6_GPIO_Port GPIOB
-#define LED_7_Pin GPIO_PIN_6
-#define LED_7_GPIO_Port GPIOB
+#define SEG1_Pin GPIO_PIN_0
+#define SEG1_GPIO_Port GPIOB
+#define SEG2_Pin GPIO_PIN_1
+#define SEG2_GPIO_Port GPIOB
+#define SEG3_Pin GPIO_PIN_2
+#define SEG3_GPIO_Port GPIOB
+#define EN2_Pin GPIO_PIN_8
+#define EN2_GPIO_Port GPIOA
+#define EN3_Pin GPIO_PIN_9
+#define EN3_GPIO_Port GPIOA
+#define SEG4_Pin GPIO_PIN_3
+#define SEG4_GPIO_Port GPIOB
+#define SEG5_Pin GPIO_PIN_4
+#define SEG5_GPIO_Port GPIOB
+#define SEG6_Pin GPIO_PIN_5
+#define SEG6_GPIO_Port GPIOB
+#define SEG7_Pin GPIO_PIN_6
+#define SEG7_GPIO_Port GPIOB
 /* USER CODE BEGIN Private defines */
 
 /* USER CODE END Private defines */
