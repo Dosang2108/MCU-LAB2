@@ -265,7 +265,7 @@ int timer2_flag = 0;
 
 void setTimer2(int duration){
 	timer2_counter = duration / TIMER_CYCLE;
-	timer2_flag = 1;
+	timer2_flag = 0;
 }
 
 void timer_run(){
@@ -328,7 +328,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   setTimer0(1250);
   setTimer1(250);
-  setTimer2(10);
+  //setTimer2(250);
   while (1)
   {
 	  if(timer0_flag == 1){
@@ -349,26 +349,25 @@ int main(void)
 	  	  HAL_GPIO_TogglePin(GPIOA, DOT_Pin);
 		  setTimer0(1000);
 	  }
-
+	  updateClockBuffer();
 
 	  if (timer1_flag == 1){
-		  updateClockBuffer();
+		  setTimer1(250);
 		  update7SEG(index_led);
 		  index_led = (index_led + 1) % MAX_LED;
-		  setTimer1(250);
+
 	  }
-	  if(timer2_flag == 1){
-	 		  setTimer2(100);
-	 		  timer2_flag = 0;
-	 		  HAL_GPIO_WritePin(GPIOA, ENM0_Pin|ENM1_Pin
-	 		                        |ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin
-	 								|ENM6_Pin|ENM7_Pin, GPIO_PIN_RESET);
-	 		  if(index_led_matrix >= MAX_LED_MATRIX){
-	 			  index_led_matrix = 0;
-	 		  }
-	 		  updateLEDMatrix(index_led_matrix);
-	 		  matrixLedScanRow(index_led_matrix++);
-	 }
+//	  if(timer2_flag == 1){
+//	 		  HAL_GPIO_WritePin(GPIOA, ENM0_Pin|ENM1_Pin
+//	 		                        |ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin
+//	 								|ENM6_Pin|ENM7_Pin, GPIO_PIN_RESET);
+//	 		  if(index_led_matrix >= MAX_LED_MATRIX){
+//	 			  index_led_matrix = 0;
+//	 		  }
+//	 		  updateLEDMatrix(index_led_matrix);
+//	 		  matrixLedScanRow(index_led_matrix++);
+//	 		  setTimer2(250);
+//	 }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
