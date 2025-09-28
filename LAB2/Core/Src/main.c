@@ -57,97 +57,95 @@ static void MX_TIM2_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 void display7SEG(int num)
-	{
-		HAL_GPIO_WritePin(GPIOB, LED_1_Pin, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(GPIOB, LED_2_Pin, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(GPIOB, LED_3_Pin, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(GPIOB, LED_4_Pin, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(GPIOB, LED_5_Pin, GPIO_PIN_SET);
-	    HAL_GPIO_WritePin(GPIOB, LED_6_Pin, GPIO_PIN_SET);
-	    HAL_GPIO_WritePin(GPIOB, LED_7_Pin, GPIO_PIN_SET);
-
-	    switch(num)
-	    {
-	        case 0:
-	            HAL_GPIO_WritePin(GPIOB, LED_1_Pin, GPIO_PIN_RESET); // a
-	            HAL_GPIO_WritePin(GPIOB, LED_2_Pin, GPIO_PIN_RESET); // b
-	            HAL_GPIO_WritePin(GPIOB, LED_3_Pin, GPIO_PIN_RESET); // c
-	            HAL_GPIO_WritePin(GPIOB, LED_4_Pin, GPIO_PIN_RESET); // d
-	            HAL_GPIO_WritePin(GPIOB, LED_5_Pin, GPIO_PIN_RESET); // e
-	            HAL_GPIO_WritePin(GPIOB, LED_6_Pin, GPIO_PIN_RESET); // f
-	            break;
-	        case 1:
-	            HAL_GPIO_WritePin(GPIOB, LED_2_Pin, GPIO_PIN_RESET); // b
-	            HAL_GPIO_WritePin(GPIOB, LED_3_Pin, GPIO_PIN_RESET); // c
-	            break;
-	        case 2:
-	            HAL_GPIO_WritePin(GPIOB, LED_1_Pin, GPIO_PIN_RESET); // a
-	            HAL_GPIO_WritePin(GPIOB, LED_2_Pin, GPIO_PIN_RESET); // b
-	            HAL_GPIO_WritePin(GPIOB, LED_4_Pin, GPIO_PIN_RESET); // d
-	            HAL_GPIO_WritePin(GPIOB, LED_5_Pin, GPIO_PIN_RESET); // e
-	            HAL_GPIO_WritePin(GPIOB, LED_7_Pin, GPIO_PIN_RESET); // g
-	            break;
-	        case 3:
-	            HAL_GPIO_WritePin(GPIOB, LED_1_Pin, GPIO_PIN_RESET); // a
-	            HAL_GPIO_WritePin(GPIOB, LED_2_Pin, GPIO_PIN_RESET); // b
-	            HAL_GPIO_WritePin(GPIOB, LED_3_Pin, GPIO_PIN_RESET); // c
-	            HAL_GPIO_WritePin(GPIOB, LED_4_Pin, GPIO_PIN_RESET); // d
-	            HAL_GPIO_WritePin(GPIOB, LED_7_Pin, GPIO_PIN_RESET); // g
-	            break;
-	        case 4:
-	            HAL_GPIO_WritePin(GPIOB, LED_2_Pin, GPIO_PIN_RESET); // b
-	            HAL_GPIO_WritePin(GPIOB, LED_3_Pin, GPIO_PIN_RESET); // c
-	            HAL_GPIO_WritePin(GPIOB, LED_6_Pin, GPIO_PIN_RESET); // f
-	            HAL_GPIO_WritePin(GPIOB, LED_7_Pin, GPIO_PIN_RESET); // g
-	            break;
-	        case 5:
-	            HAL_GPIO_WritePin(GPIOB, LED_1_Pin, GPIO_PIN_RESET); // a
-	            HAL_GPIO_WritePin(GPIOB, LED_3_Pin, GPIO_PIN_RESET); // c
-	            HAL_GPIO_WritePin(GPIOB, LED_4_Pin, GPIO_PIN_RESET); // d
-	            HAL_GPIO_WritePin(GPIOB, LED_6_Pin, GPIO_PIN_RESET); // f
-	            HAL_GPIO_WritePin(GPIOB, LED_7_Pin, GPIO_PIN_RESET); // g
-	            break;
-	        case 6:
-	            HAL_GPIO_WritePin(GPIOB, LED_1_Pin, GPIO_PIN_RESET); // a
-	            HAL_GPIO_WritePin(GPIOB, LED_3_Pin, GPIO_PIN_RESET); // c
-	            HAL_GPIO_WritePin(GPIOB, LED_4_Pin, GPIO_PIN_RESET); // d
-	            HAL_GPIO_WritePin(GPIOB, LED_5_Pin, GPIO_PIN_RESET); // e
-	            HAL_GPIO_WritePin(GPIOB, LED_6_Pin, GPIO_PIN_RESET); // f
-	            HAL_GPIO_WritePin(GPIOB, LED_7_Pin, GPIO_PIN_RESET); // g
-	            break;
-	        case 7:
-	            HAL_GPIO_WritePin(GPIOB, LED_1_Pin, GPIO_PIN_RESET); // a
-	            HAL_GPIO_WritePin(GPIOB, LED_2_Pin, GPIO_PIN_RESET); // b
-	            HAL_GPIO_WritePin(GPIOB, LED_3_Pin, GPIO_PIN_RESET); // c
-	            break;
-	        case 8:
-	            HAL_GPIO_WritePin(GPIOB, LED_1_Pin, GPIO_PIN_RESET); // a
-	            HAL_GPIO_WritePin(GPIOB, LED_2_Pin, GPIO_PIN_RESET); // b
-	            HAL_GPIO_WritePin(GPIOB, LED_3_Pin, GPIO_PIN_RESET); // c
-	            HAL_GPIO_WritePin(GPIOB, LED_4_Pin, GPIO_PIN_RESET); // d
-	            HAL_GPIO_WritePin(GPIOB, LED_5_Pin, GPIO_PIN_RESET); // e
-	            HAL_GPIO_WritePin(GPIOB, LED_6_Pin, GPIO_PIN_RESET); // f
-	            HAL_GPIO_WritePin(GPIOB, LED_7_Pin, GPIO_PIN_RESET); // g
-	            break;
-	        case 9:
-	            HAL_GPIO_WritePin(GPIOB, LED_1_Pin, GPIO_PIN_RESET); // a
-	            HAL_GPIO_WritePin(GPIOB, LED_2_Pin, GPIO_PIN_RESET); // b
-	            HAL_GPIO_WritePin(GPIOB, LED_3_Pin, GPIO_PIN_RESET); // c
-	            HAL_GPIO_WritePin(GPIOB, LED_4_Pin, GPIO_PIN_RESET); // d
-	            HAL_GPIO_WritePin(GPIOB, LED_6_Pin, GPIO_PIN_RESET); // f
-	            HAL_GPIO_WritePin(GPIOB, LED_7_Pin, GPIO_PIN_RESET); // g
-	            break;
-	        default:
-	            // DEFAULT
-	            HAL_GPIO_WritePin(GPIOB, LED_1_Pin, GPIO_PIN_RESET); // a
-	            HAL_GPIO_WritePin(GPIOB, LED_2_Pin, GPIO_PIN_RESET); // b
-	            HAL_GPIO_WritePin(GPIOB, LED_3_Pin, GPIO_PIN_RESET); // c
-	            HAL_GPIO_WritePin(GPIOB, LED_4_Pin, GPIO_PIN_RESET); // d
-	            HAL_GPIO_WritePin(GPIOB, LED_5_Pin, GPIO_PIN_RESET); // e
-	            HAL_GPIO_WritePin(GPIOB, LED_6_Pin, GPIO_PIN_RESET); // f
-	            break;
-	    }
+{
+	HAL_GPIO_WritePin(GPIOB, SEG1_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOB, SEG2_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOB, SEG3_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOB, SEG4_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(GPIOB, SEG5_Pin, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOB, SEG6_Pin, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOB, SEG7_Pin, GPIO_PIN_SET);
+	switch(num) {
+		case 0:
+			HAL_GPIO_WritePin(GPIOB, SEG1_Pin, GPIO_PIN_RESET); // a
+			HAL_GPIO_WritePin(GPIOB, SEG2_Pin, GPIO_PIN_RESET); // b
+			HAL_GPIO_WritePin(GPIOB, SEG3_Pin, GPIO_PIN_RESET); // c
+			HAL_GPIO_WritePin(GPIOB, SEG4_Pin, GPIO_PIN_RESET); // d
+			HAL_GPIO_WritePin(GPIOB, SEG5_Pin, GPIO_PIN_RESET); // e
+			HAL_GPIO_WritePin(GPIOB, SEG6_Pin, GPIO_PIN_RESET); // f
+			break;
+		case 1:
+			HAL_GPIO_WritePin(GPIOB, SEG2_Pin, GPIO_PIN_RESET); // b
+			HAL_GPIO_WritePin(GPIOB, SEG3_Pin, GPIO_PIN_RESET); // c
+			break;
+		case 2:
+			HAL_GPIO_WritePin(GPIOB, SEG1_Pin, GPIO_PIN_RESET); // a
+	        HAL_GPIO_WritePin(GPIOB, SEG2_Pin, GPIO_PIN_RESET); // b
+	        HAL_GPIO_WritePin(GPIOB, SEG4_Pin, GPIO_PIN_RESET); // d
+	        HAL_GPIO_WritePin(GPIOB, SEG5_Pin, GPIO_PIN_RESET); // e
+	        HAL_GPIO_WritePin(GPIOB, SEG7_Pin, GPIO_PIN_RESET); // g
+            break;
+        case 3:
+	        HAL_GPIO_WritePin(GPIOB, SEG1_Pin, GPIO_PIN_RESET); // a
+	        HAL_GPIO_WritePin(GPIOB, SEG2_Pin, GPIO_PIN_RESET); // b
+	        HAL_GPIO_WritePin(GPIOB, SEG3_Pin, GPIO_PIN_RESET); // c
+	        HAL_GPIO_WritePin(GPIOB, SEG4_Pin, GPIO_PIN_RESET); // d
+	        HAL_GPIO_WritePin(GPIOB, SEG7_Pin, GPIO_PIN_RESET); // g
+	        break;
+        case 4:
+        	HAL_GPIO_WritePin(GPIOB, SEG2_Pin, GPIO_PIN_RESET); // b
+	        HAL_GPIO_WritePin(GPIOB, SEG3_Pin, GPIO_PIN_RESET); // c
+	        HAL_GPIO_WritePin(GPIOB, SEG6_Pin, GPIO_PIN_RESET); // f
+	        HAL_GPIO_WritePin(GPIOB, SEG7_Pin, GPIO_PIN_RESET); // g
+	        break;
+	    case 5:
+            HAL_GPIO_WritePin(GPIOB, SEG1_Pin, GPIO_PIN_RESET); // a
+            HAL_GPIO_WritePin(GPIOB, SEG3_Pin, GPIO_PIN_RESET); // c
+	        HAL_GPIO_WritePin(GPIOB, SEG4_Pin, GPIO_PIN_RESET); // d
+	        HAL_GPIO_WritePin(GPIOB, SEG6_Pin, GPIO_PIN_RESET); // f
+	        HAL_GPIO_WritePin(GPIOB, SEG7_Pin, GPIO_PIN_RESET); // g
+	        break;
+	    case 6:
+            HAL_GPIO_WritePin(GPIOB, SEG1_Pin, GPIO_PIN_RESET); // a
+            HAL_GPIO_WritePin(GPIOB, SEG3_Pin, GPIO_PIN_RESET); // c
+	        HAL_GPIO_WritePin(GPIOB, SEG4_Pin, GPIO_PIN_RESET); // d
+	        HAL_GPIO_WritePin(GPIOB, SEG5_Pin, GPIO_PIN_RESET); // e
+	        HAL_GPIO_WritePin(GPIOB, SEG6_Pin, GPIO_PIN_RESET); // f
+	        HAL_GPIO_WritePin(GPIOB, SEG7_Pin, GPIO_PIN_RESET); // g
+	        break;
+        case 7:
+        	HAL_GPIO_WritePin(GPIOB, SEG1_Pin, GPIO_PIN_RESET); // a
+	        HAL_GPIO_WritePin(GPIOB, SEG2_Pin, GPIO_PIN_RESET); // b
+	        HAL_GPIO_WritePin(GPIOB, SEG3_Pin, GPIO_PIN_RESET); // c
+	        break;
+	    case 8:
+	        HAL_GPIO_WritePin(GPIOB, SEG1_Pin, GPIO_PIN_RESET); // a
+	        HAL_GPIO_WritePin(GPIOB, SEG2_Pin, GPIO_PIN_RESET); // b
+	        HAL_GPIO_WritePin(GPIOB, SEG3_Pin, GPIO_PIN_RESET); // c
+	        HAL_GPIO_WritePin(GPIOB, SEG4_Pin, GPIO_PIN_RESET); // d
+	        HAL_GPIO_WritePin(GPIOB, SEG5_Pin, GPIO_PIN_RESET); // e
+	        HAL_GPIO_WritePin(GPIOB, SEG6_Pin, GPIO_PIN_RESET); // f
+	        HAL_GPIO_WritePin(GPIOB, SEG7_Pin, GPIO_PIN_RESET); // g
+	        break;
+	    case 9:
+	        HAL_GPIO_WritePin(GPIOB, SEG1_Pin, GPIO_PIN_RESET); // a
+	        HAL_GPIO_WritePin(GPIOB, SEG2_Pin, GPIO_PIN_RESET); // b
+	        HAL_GPIO_WritePin(GPIOB, SEG3_Pin, GPIO_PIN_RESET); // c
+	        HAL_GPIO_WritePin(GPIOB, SEG4_Pin, GPIO_PIN_RESET); // d
+	        HAL_GPIO_WritePin(GPIOB, SEG6_Pin, GPIO_PIN_RESET); // f
+	        HAL_GPIO_WritePin(GPIOB, SEG7_Pin, GPIO_PIN_RESET); // g
+	        break;
+        default:
+        	// DEFAULT
+	        HAL_GPIO_WritePin(GPIOB, SEG1_Pin, GPIO_PIN_RESET); // a
+	        HAL_GPIO_WritePin(GPIOB, SEG2_Pin, GPIO_PIN_RESET); // b
+	        HAL_GPIO_WritePin(GPIOB, SEG3_Pin, GPIO_PIN_RESET); // c
+	        HAL_GPIO_WritePin(GPIOB, SEG4_Pin, GPIO_PIN_RESET); // d
+	        HAL_GPIO_WritePin(GPIOB, SEG5_Pin, GPIO_PIN_RESET); // e
+	        HAL_GPIO_WritePin(GPIOB, SEG6_Pin, GPIO_PIN_RESET); // f
+	        break;
 	}
+}
 
 /* USER CODE END 0 */
 
