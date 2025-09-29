@@ -196,53 +196,52 @@ void updateClockBuffer (){
 	}
 	if (minute < 10) {
 		led_buffer[2] = 0;
-		led_buffer[3] = minute;     // Số ở hàng đơn vị
+		led_buffer[3] = minute;
 	}
 	if(minute >= 10){
-		led_buffer[2] = minute / 10; // Hàng chục
-		led_buffer[3] = minute % 10; // Hàng đơn vị
+		led_buffer[2] = minute / 10;
+		led_buffer[3] = minute % 10;
 	}
 }
-
 ////EX9
-//uint16_t matrix_buffer[8] = {0x0100, 0x0200, 0x0400, 0x0800, 0x1000, 0x2000, 0x4000, 0x8000};
-//const int MAX_LED_MATRIX = 8;
-//int index_led_matrix = 0;
-//void updateLEDMatrix (int index){
-//	HAL_GPIO_WritePin(GPIOA, ENM0_Pin|ENM1_Pin|ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin
-//	                          |ENM6_Pin|ENM7_Pin, GPIO_PIN_SET);
-//    switch (index){
-//    case 0:
-//    		HAL_GPIO_WritePin(GPIOA,ENM3_Pin|ENM4_Pin, GPIO_PIN_RESET);
-//            break;
-//        case 1:
-//        	HAL_GPIO_WritePin(GPIOA,ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin, GPIO_PIN_RESET);
-//            break;
-//        case 2:
-//        	HAL_GPIO_WritePin(GPIOA,ENM1_Pin|ENM2_Pin|ENM5_Pin|ENM6_Pin, GPIO_PIN_RESET);
-//            break;
-//        case 3:
-//        	HAL_GPIO_WritePin(GPIOA,ENM1_Pin|ENM2_Pin|ENM5_Pin|ENM6_Pin, GPIO_PIN_RESET);
-//            break;
-//        case 4:
-//        	HAL_GPIO_WritePin(GPIOA,ENM1_Pin|ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin|ENM6_Pin, GPIO_PIN_RESET);
-//            break;
-//        case 5:
-//        	HAL_GPIO_WritePin(GPIOA,ENM1_Pin|ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin|ENM6_Pin, GPIO_PIN_RESET);
-//             break;
-//        case 6:
-//        	HAL_GPIO_WritePin(GPIOA,ENM1_Pin|ENM2_Pin|ENM5_Pin|ENM6_Pin, GPIO_PIN_RESET);
-//             break;
-//        case 7:
-//        	HAL_GPIO_WritePin(GPIOA,ENM1_Pin|ENM2_Pin|ENM5_Pin|ENM6_Pin, GPIO_PIN_RESET);
-//             break;
-//        default:
-//            break;
-//    }
-//}
-//void matrixLedScanRow(int num){
-//	GPIOB -> ODR = ~matrix_buffer[num];
-//}
+uint16_t matrix_buffer[8] = {0x0100, 0x0200, 0x0400, 0x0800, 0x1000, 0x2000, 0x4000, 0x8000};
+const int MAX_LED_MATRIX = 8;
+int index_led_matrix = 0;
+void updateLEDMatrix (int index){
+	HAL_GPIO_WritePin(GPIOA, ENM0_Pin|ENM1_Pin|ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin
+	                          |ENM6_Pin|ENM7_Pin, GPIO_PIN_SET);
+    switch (index){
+    case 0:
+    		HAL_GPIO_WritePin(GPIOA,ENM3_Pin|ENM4_Pin, GPIO_PIN_RESET);
+            break;
+        case 1:
+        	HAL_GPIO_WritePin(GPIOA,ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin, GPIO_PIN_RESET);
+            break;
+        case 2:
+        	HAL_GPIO_WritePin(GPIOA,ENM1_Pin|ENM2_Pin|ENM5_Pin|ENM6_Pin, GPIO_PIN_RESET);
+            break;
+        case 3:
+        	HAL_GPIO_WritePin(GPIOA,ENM1_Pin|ENM2_Pin|ENM5_Pin|ENM6_Pin, GPIO_PIN_RESET);
+            break;
+        case 4:
+        	HAL_GPIO_WritePin(GPIOA,ENM1_Pin|ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin|ENM6_Pin, GPIO_PIN_RESET);
+            break;
+        case 5:
+        	HAL_GPIO_WritePin(GPIOA,ENM1_Pin|ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin|ENM6_Pin, GPIO_PIN_RESET);
+             break;
+        case 6:
+        	HAL_GPIO_WritePin(GPIOA,ENM1_Pin|ENM2_Pin|ENM5_Pin|ENM6_Pin, GPIO_PIN_RESET);
+             break;
+        case 7:
+        	HAL_GPIO_WritePin(GPIOA,ENM1_Pin|ENM2_Pin|ENM5_Pin|ENM6_Pin, GPIO_PIN_RESET);
+             break;
+        default:
+            break;
+    }
+}
+void matrixLedScanRow(int num){
+	GPIOB -> ODR = ~matrix_buffer[num];
+}
 
 
 
@@ -285,45 +284,48 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   setTimer0(1000);
   setTimer1(250);
-//  setTimer2(250);
+  setTimer2(250);
   while (1)
   {
 	  updateClockBuffer();
-	  	  if(timer0_flag == 1){
-	  		  second++;
-	  		  if (second >= 60){
-	  			  second = 0;
-	  			  minute++;
-	  		  }
-	  		  if(minute >= 60){
-	  		  	  minute = 0;
-	  		  	  hour++;
-	  		  }
-	  		  if(hour >=24){
-	  			  hour = 0;
-	  		  }
+	  if(timer0_flag == 1){
+		  setTimer0(1000);
+		  second++;
+		  if (second >= 60){
+			  second = 0;
+			  minute++;
+		  }
+		  if(minute >= 60){
+			  minute = 0;
+			  hour++;
+		  }
+		  if(hour >=24){
+			  hour = 0;
+		  }
+		  HAL_GPIO_TogglePin(LED_RED_GPIO_Port, LED_RED_Pin);
+		  HAL_GPIO_TogglePin(GPIOA, DOT_Pin);
 
-	  		  HAL_GPIO_TogglePin(LED_RED_GPIO_Port, LED_RED_Pin);
-	  	  	  HAL_GPIO_TogglePin(GPIOA, DOT_Pin);
-	  		  setTimer0(1000);
-	  	  }
-
-	  if (timer1_flag == 1){
-		  update7SEG(index_led);
-		  index_led = (index_led + 1) % MAX_LED;
-		  setTimer1(250);
 	  }
-//	  if(timer2_flag == 1){
-//	 		  HAL_GPIO_WritePin(GPIOA, ENM0_Pin|ENM1_Pin
-//	 		                        |ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin
-//	 								|ENM6_Pin|ENM7_Pin, GPIO_PIN_RESET);
-//	 		  if(index_led_matrix >= MAX_LED_MATRIX){
-//	 			  index_led_matrix = 0;
-//	 		  }
-//	 		  updateLEDMatrix(index_led_matrix);
-//	 		  matrixLedScanRow(index_led_matrix++);
-//	 		  setTimer2(250);
-//	 }
+	  if(timer2_flag == 1){
+		  setTimer2(250);
+		  HAL_GPIO_WritePin(GPIOA, ENM0_Pin|ENM1_Pin
+								|ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin
+								|ENM6_Pin|ENM7_Pin, GPIO_PIN_RESET);
+		  updateLEDMatrix(index_led_matrix);
+		  matrixLedScanRow(index_led_matrix++);
+
+		  if(index_led_matrix >= MAX_LED_MATRIX){
+			  index_led_matrix = 0;
+		  }
+
+
+	 }
+	 if (timer1_flag == 1){
+		 setTimer1(250);
+		 update7SEG(index_led);
+		 index_led ++;
+		 if(index_led >= MAX_LED) index_led = 0;
+	}
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -426,9 +428,9 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOA, ENM0_Pin|ENM1_Pin|DOT_Pin|LED_RED_Pin
-                          |EN0_Pin|EN1_Pin|EN2_Pin|ENM2_Pin
-                          |ENM3_Pin|ENM4_Pin|ENM5_Pin|ENM6_Pin
-                          |ENM7_Pin, GPIO_PIN_RESET);
+                          |EN0_Pin|EN1_Pin|EN2_Pin|EN3_Pin
+                          |ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin
+                          |ENM6_Pin|ENM7_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOB, SEG1_Pin|SEG2_Pin|SEG3_Pin|ROW2_Pin
@@ -437,13 +439,13 @@ static void MX_GPIO_Init(void)
                           |SEG7_Pin|ROW0_Pin|ROW1_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pins : ENM0_Pin ENM1_Pin DOT_Pin LED_RED_Pin
-                           EN0_Pin EN1_Pin EN2_Pin ENM2_Pin
-                           ENM3_Pin ENM4_Pin ENM5_Pin ENM6_Pin
-                           ENM7_Pin */
+                           EN0_Pin EN1_Pin EN2_Pin EN3_Pin
+                           ENM2_Pin ENM3_Pin ENM4_Pin ENM5_Pin
+                           ENM6_Pin ENM7_Pin */
   GPIO_InitStruct.Pin = ENM0_Pin|ENM1_Pin|DOT_Pin|LED_RED_Pin
-                          |EN0_Pin|EN1_Pin|EN2_Pin|ENM2_Pin
-                          |ENM3_Pin|ENM4_Pin|ENM5_Pin|ENM6_Pin
-                          |ENM7_Pin;
+                          |EN0_Pin|EN1_Pin|EN2_Pin|EN3_Pin
+                          |ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin
+                          |ENM6_Pin|ENM7_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -461,12 +463,6 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
-
-  /*Configure GPIO pin : EN3_Pin */
-  GPIO_InitStruct.Pin = EN3_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(EN3_GPIO_Port, &GPIO_InitStruct);
 
 }
 
