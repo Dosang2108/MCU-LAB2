@@ -273,6 +273,7 @@ int main(void)
   setTimer1(250);
   while (1)
   {
+	  updateClockBuffer();
 	  if(timer0_flag == 1){
 		  second++;
 		  if (second >= 60){
@@ -292,13 +293,12 @@ int main(void)
 		  setTimer0(1000);
 	  }
 
-
 	  if (timer1_flag == 1){
 		  update7SEG(index_led);
 		  index_led = (index_led + 1) % MAX_LED;
 		  setTimer1(250);
 	  }
-	  updateClockBuffer();
+
     /* USER CODE END WHILE */
 	/* USER CODE BEGIN 3 */
   }
