@@ -284,7 +284,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   setTimer0(1000);
   setTimer1(250);
-  setTimer2(250);
+  setTimer2(500);
   while (1)
   {
 	  updateClockBuffer();
@@ -307,7 +307,7 @@ int main(void)
 
 	  }
 	  if(timer2_flag == 1){
-		  setTimer2(250);
+		  setTimer2(500);
 		  HAL_GPIO_WritePin(GPIOA, ENM0_Pin|ENM1_Pin
 								|ENM2_Pin|ENM3_Pin|ENM4_Pin|ENM5_Pin
 								|ENM6_Pin|ENM7_Pin, GPIO_PIN_RESET);
@@ -317,8 +317,6 @@ int main(void)
 		  if(index_led_matrix >= MAX_LED_MATRIX){
 			  index_led_matrix = 0;
 		  }
-
-
 	 }
 	 if (timer1_flag == 1){
 		 setTimer1(250);
