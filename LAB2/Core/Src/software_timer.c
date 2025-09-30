@@ -52,3 +52,19 @@ void timer2_run(){
 		}
 	}
 }
+
+int timer3_flag = 0;
+int timer3_counter = 0;
+
+void setTimer3(int duration){
+	timer3_counter = duration/TIM_CYCLE;
+	timer3_flag = 0;
+}
+void timer3_run(){
+	if(timer3_counter > 0){
+		timer3_counter--;
+		if(timer3_counter <= 0){
+			timer3_flag = 1;
+		}
+	}
+}

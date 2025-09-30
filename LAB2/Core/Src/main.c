@@ -358,6 +358,14 @@ void updateLEDMatrix(int index){
 	}
 	displayLEDMatrix(matrix_buffer[index]);
 }
+
+void shiftLeft() {
+	uint8_t first = matrix_buffer[0];
+	for (int i = 0; i < 7; ++i){
+		matrix_buffer[i] = matrix_buffer[i+1];
+	}
+	matrix_buffer[7] = first;
+}
 /* USER CODE END 0 */
 
 /**
@@ -406,6 +414,7 @@ int main(void)
   setTimer0(1000);
   setTimer1(250);
   setTimer2(10);
+  setTimer3(10);
   while (1)
   {
 	  updateClockBuffer();
@@ -433,11 +442,16 @@ int main(void)
 		  setTimer2(10);
 	 }
 	 if (timer1_flag == 1){
-		 setTimer1(250);
+		 setTimer1(50);
 		 update7SEG(index_led);
 		 index_led ++;
 		 if(index_led >= MAX_LED) index_led = 0;
-	}
+	 }
+	 if (timer3_flag == 1){
+		 shiftLeft();
+		 setTimer3(10);
+
+	 }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -584,6 +598,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	timer0_run();
 	timer1_run();
 	timer2_run();
+	timer3_run();
 }
 /* USER CODE END 4 */
 

@@ -21,4 +21,8 @@ void timer1_run();
 extern int timer2_flag;
 void setTimer2(int duration);
 void timer2_run();
+
+extern int timer3_flag;
+void setTimer3(int duration);
+void timer3_run();
 #endif /* INC_SOFTWARE_TIMER_H_ */
