@@ -598,7 +598,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	timer0_run();
 	timer1_run();
 	timer2_run();
-	timer3_run();
+	//timer3_run();
 }
 /* USER CODE END 4 */
 
